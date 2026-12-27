@@ -145,25 +145,23 @@ the end of your lean file:
 ## Verso
 
 Doc strings and module docstrings in mathlib are written in
-[Verso](https://github.com/leanprover/verso) with, as of writing, Verso suggestions turned off. In practice, writing Verso is similar to writing Markdown.
+[Verso](https://github.com/leanprover/verso). In practice, writing Verso is similar to writing Markdown.
+
+As of late 2026, Verso suggestions are turned off and several Verso features are not widely used yet. The following paragraphs only describe patterns which are currently common in Mathlib.
 
 ### Text
 
 * Emphasis is written with underscores (`_emphasis_`), and bold with single asterisks (`*bold*`).
-* Lists use `*` as the bullet, or `1.` if they are numbered. Indent continuation lines to match the
-  text of the item, and leave a blank line after the list. Otherwise, the text that follows becomes
-  part of the last item.
-* A header can be at most one level deeper than the header before it, so `###` cannot directly
-  follow `#`. This also applies across the different module docstrings of a file.
-* The characters `*`, `_`, `[`, `]`, `{` and `}` are markup. To use them literally, put the
-  expression in backticks or escape them with a backslash, as in `\[`.
+* Lists use `*` as the bullet, or `1.` if they are numbered. Leave a blank line after a list, since
+  the text that follows otherwise becomes part of the last item.
+* To use `*`, `_`, `[`, `]`, `{` or `}` literally, put the expression in backticks or escape the
+  character with a backslash, as in `\[`.
 
 ### Code
 
-We generally put references to Lean declarations or variables in between backticks. Writing
-the fully-qualified name (e.g. `Finset.card_pos` instead of just `card_pos`) will turn the name
-into a link on our [online docs](https://leanprover-community.github.io/mathlib4_docs/).
+We generally put references to Lean declarations or variables in between backticks, i.e. `Finset.card_pos`.
 
+For longer non-text passages, code blocks are common.
 There are three common kinds of code blocks:
 
 * ```` ```lean ```` blocks are compiled together with the file, and have to compile without errors.
