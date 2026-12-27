@@ -229,12 +229,18 @@ def brackets : BinderInfo → String × String
 
 end BinderInfo
 
-namespace ConstantInfo
+namespace Name
 
-/-- Checks whether this `ConstantInfo` is a definition. -/
-def isDef : ConstantInfo → Bool
-  | defnInfo _ => true
-  | _          => false
+/-! ## Declarations about `name` -/
+
+/-- Find the largest prefix `n` of a `Name` such that `f n != none`, then replace this prefix
+with the value of `f n`. -/
+def mapPrefix (f : Name → Option Name) (n : Name) : Name := Id.run do
+  if let some n' := f n then return n'
+  match n with
+  | anonymous => anonymous
+  | str n' s => mkStr (mapPrefix f n') s
+  | num n' i => mkNum (mapPrefix f n') i
 ```
 
 ## Theories documentation
