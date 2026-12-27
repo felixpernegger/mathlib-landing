@@ -292,10 +292,6 @@ Everywhere else, use the last name of the author and the year:
 This is Theorem 7.68(a) from {cite "axler2024"}[Axler 2024].
 ```
 
-In the online docs, this will become:
-
-> This is Theorem 7.68(a) from [Axler 2024](https://leanprover-community.github.io/mathlib4_docs/references.html).
-
 Join the names of several authors with an en dash, as in
 `{cite "avigad-carneiro-hudon2019"}[Avigad–Carneiro–Hudon 2019]`. For more than three authors, use
 "et al.", as in `{cite "egno15"}[Etingof et al. 2015]`.
