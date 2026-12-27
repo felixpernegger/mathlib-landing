@@ -95,7 +95,7 @@ slightly about the actual implementation. The following is a doc string example:
 ```lean
 /-- If `q ≠ 0`, the `p`-adic norm of a rational `q` is `p ^ (-padicValRat p q)`.
 If `q = 0`, the `p`-adic norm of `q` is `0`. -/
-def padicNorm (p : ℕ) (q : ℚ) : ℚ :=
+noncomputable def padicNorm (p : ℕ) (q : ℚ) : ℚ :=
   if q = 0 then 0 else (p : ℚ) ^ (-padicValRat p q)
 ```
 
@@ -104,8 +104,8 @@ An example that is slightly lying but still describes the mathematical content w
 ```lean
 /-- `padicValRat` defines the valuation of a rational `q` to be the valuation of `q.num` minus the
 valuation of `q.den`. If `q = 0` or `p = 1`, then `padicValRat p q` defaults to `0`. -/
-def padicValRat (p : ℕ) (q : ℚ) : ℤ :=
-  padicValInt p q.num - padicValNat p q.den
+noncomputable def padicValRat (p : ℕ) (q : ℚ) : ℤ :=
+  padicValInt p q.num - multiplicity p q.den
 ```
 
 ### Tactic documentation
