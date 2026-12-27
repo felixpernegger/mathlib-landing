@@ -4,9 +4,6 @@ All pull requests must meet the following documentation standards. See
 [the `doc-gen` repo](https://github.com/leanprover/doc-gen4) for information about the
 [automatically generated doc pages](https://leanprover-community.github.io/mathlib4_docs/).
 
-You can preview the markdown processing of a GitHub page or pull request
-using the [Lean doc preview page](https://observablehq.com/@bryangingechen/github-lean-doc-preview).
-
 ## Header comment
 
 Each mathlib file should start with (in order):
@@ -15,7 +12,7 @@ Each mathlib file should start with (in order):
 * the `module` token
 * the list of imports ([grouped and sorted](style.html#imports))
 * a [module docstring](style.html#module-docstrings) containing general documentation, written
-  [using Markdown and LaTeX](#latex-and-markdown)
+  in [Verso](#verso)
 
 (See the example below.)
 
@@ -61,7 +58,7 @@ denominator of `q`. This function obeys the standard properties of a valuation, 
 assumptions on `p`.
 
 The valuation induces a norm on `ℚ`. This norm is a nonarchimedean absolute value.
-It takes values in {0} ∪ {1/p^k | k ∈ ℤ}.
+It takes values in `{0} ∪ {1/p^k | k ∈ ℤ}`.
 
 ## Implementation notes
 
@@ -70,9 +67,9 @@ by taking `[Fact p.Prime]` as a type class argument.
 
 ## References
 
-* [F. Q. Gouvêa, *p-adic numbers*][gouvea1997]
-* [R. Y. Lewis, *A formal proof of Hensel's lemma over the p-adic integers*][lewis2019]
-* <https://en.wikipedia.org/wiki/P-adic_number>
+* {cite "gouvea1997"}[F. Q. Gouvêa, _p-adic numbers_]
+* {cite "lewis2019"}[R. Y. Lewis, _A formal proof of Hensel's lemma over the p-adic integers_]
+* [Wikipedia: P-adic number](https://en.wikipedia.org/wiki/P-adic_number)
 
 ## Tags
 
@@ -88,9 +85,9 @@ or might be useful in another file.)
 These are introduced using `/--` and closed by `-/` above the definition, with either newlines or
 single spaces between the markers and the text.
 Subsequent lines in a doc-string should not be indented.
-They can contain Markdown and LaTeX as well: see the next section. If a doc string is a complete
-sentence, then it should end in a period. Named theorems, such as the **mean value theorem** should be bold faced (i.e., with
-two asterisks before and after).
+They are written in Verso and can contain LaTeX: see [below](#verso). If a doc string is a complete
+sentence, then it should end in a period. Named theorems, such as the **mean value theorem**, should
+be bold faced (i.e., with one asterisk before and after: `*mean value theorem*`).
 
 Doc strings should convey the mathematical meaning of the definition. They are allowed to lie
 slightly about the actual implementation. The following is a doc string example:
@@ -145,29 +142,59 @@ the end of your lean file:
 #lint docBlameThm
 ```
 
-## LaTeX and Markdown
+## Verso
+
+Doc strings and module docstrings in mathlib are written in
+[Verso](https://github.com/leanprover/verso) with, as of writing, Verso suggestions turned off. In practice, writing Verso is similar to writing Markdown.
+
+### Text
+
+* Emphasis is written with underscores (`_emphasis_`), and bold with single asterisks (`*bold*`).
+* Lists use `*` as the bullet, or `1.` if they are numbered. Indent continuation lines to match the
+  text of the item, and leave a blank line after the list. Otherwise, the text that follows becomes
+  part of the last item.
+* A header can be at most one level deeper than the header before it, so `###` cannot directly
+  follow `#`. This also applies across the different module docstrings of a file.
+* The characters `*`, `_`, `[`, `]`, `{` and `}` are markup. To use them literally, put the
+  expression in backticks or escape them with a backslash, as in `\[`.
+
+### Code
 
 We generally put references to Lean declarations or variables in between backticks. Writing
-the fully-qualified name (e.g. `finset.card_pos` instead of just `card_pos`) will turn the name
+the fully-qualified name (e.g. `Finset.card_pos` instead of just `card_pos`) will turn the name
 into a link on our [online docs](https://leanprover-community.github.io/mathlib4_docs/).
 
-Raw URLs should be enclosed in angle brackets `<...>` to ensure that they will be clickable online.
-(Some URLs, especially those with parentheses or other special symbols,
-may not be parsed correctly by the markdown renderer.)
+There are three kinds of code blocks:
 
-When talking about mathematical symbols instead, it may be preferable to use LaTeX. LaTeX can be
-included in doc strings in three ways:
-- using single dollar signs `$ ... $` to render math inline,
-- using double dollar signs `$$ ... $$` to render math in "display mode", or
-- using environments `\begin{*} ... \end{*}` (without dollar signs).
+* ```` ```lean ```` blocks are compiled together with the file, and have to compile without errors.
+* ```` ```code lean ```` blocks are for Lean code that cannot be compiled where it stands, such as
+  sketches or code using later declarations. They are not checked.
+* ```` ``` ```` blocks without a language are for everything that is not Lean code.
 
-These correspond to the [MathJax](http://docs.mathjax.org/en/latest/basic/mathematics.html) settings
-of our online docs. The interaction between the Markdown and LaTeX there is similar to that on
-<https://math.stackexchange.com> and <https://mathoverflow.net>, so you can paste a doc string into
-[an editing sandbox there](https://math.meta.stackexchange.com/questions/4666/sandbox-for-drafts-of-long-complex-posts)
-to preview the final result. See also the math.stackexchange
-[MathJax tutorial](https://math.meta.stackexchange.com/questions/5020/mathjax-basic-tutorial-and-quick-reference).
+### LaTeX
 
+For simple expressions, prefer Unicode in backticks, such as `n` or `a ∈ s`. When LaTeX is more
+readable, it can be included in two ways:
+
+* `` $`2^n - 1` `` renders math inline,
+* `` $$`\sum_{i \in s} w_i z_i` `` renders math in "display mode".
+
+### Links
+
+Links are written `[text](https://example.org)`. To show the URL itself, use the `url` role:
+
+```text
+{url}`https://example.org`
+```
+
+Parentheses inside the target of a `[text](...)` link have to be escaped, as in
+`https://en.wikipedia.org/wiki/Ideal_\(order_theory\)`.
+
+To refer to a library note, use the `library_note` role, which warns if the note does not exist:
+
+```text
+See {library_note}`reducible non-instances`.
+```
 
 ## Sectioning comments
 
@@ -181,17 +208,20 @@ have multiple sections or namespaces following one sectioning comment.
 
 Sectioning comments are for display and readability only. They have no semantic meaning.
 
-Third-level headers `###` should be used for titles inside sectioning comments.
+Titles inside sectioning comments should be third-level headers `###` if the module docstring of the
+file contains second-level headers (such as `## Main definitions`), and second-level headers `##` if
+it only has a title. Titles of subsections are one level deeper.
 
 If the comment is more than one line long, the delimiters `/-!` and `-/` should appear on their own
 lines.
 
-See [Lean/Expr/Basic.lean](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Lean/Expr/Basic.lean) for an example in practice.
+See [Lean/Expr/Basic.lean](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Lean/Expr/Basic.lean) for an example in practice
+(its module docstring only has a title, so the sections use `##`).
 
 ```lean
 namespace BinderInfo
 
-/-! ### Declarations about `BinderInfo` -/
+/-! ## Declarations about `BinderInfo` -/
 
 /-- The brackets corresponding to a given `BinderInfo`. -/
 def brackets : BinderInfo → String × String
@@ -202,18 +232,12 @@ def brackets : BinderInfo → String × String
 
 end BinderInfo
 
-namespace Name
+namespace ConstantInfo
 
-/-! ### Declarations about `name` -/
-
-/-- Find the largest prefix `n` of a `Name` such that `f n != none`, then replace this prefix
-with the value of `f n`. -/
-def mapPrefix (f : Name → Option Name) (n : Name) : Name := Id.run do
-  if let some n' := f n then return n'
-  match n with
-  | anonymous => anonymous
-  | str n' s => mkStr (mapPrefix f n') s
-  | num n' i => mkNum (mapPrefix f n') i
+/-- Checks whether this `ConstantInfo` is a definition. -/
+def isDef : ConstantInfo → Bool
+  | defnInfo _ => true
+  | _          => false
 ```
 
 ## Theories documentation
@@ -233,40 +257,51 @@ can run:
 bibtool --preserve.key.case=on --preserve.keys=on --print.use.tab=off --pass.comments=on -s -i docs/references.bib -o docs/references.bib
 ```
 
-To ensure that your citations become links in the online docs, you can use either of the
-following two styles:
+Works are then cited with the `cite` role, which takes the citation key used in
+`docs/references.bib`, followed by the text to display in square brackets. In the online docs, this
+text becomes a link to the
+[References page](https://leanprover-community.github.io/mathlib4_docs/references.html).
+Lean warns if the key does not exist.
 
-First, you may enclose the citation key used in `docs/references.bib` in square brackets:
+### In the list of references
 
-```markdown
-The proof can be found in [Boole1854].
+Every work cited in a file should be listed in the *References* section of its module docstring. The
+entries have the following format:
+
+```text
+## References
+
+* {cite "axler2024"}[S. Axler, _Linear Algebra Done Right_]
+* {cite "simon2011"}[B. Simon, _Convexity_], Chapter 8
+* {cite "Tent_Ziegler"}[K. Tent, M. Ziegler, _A Course in Model Theory_]
+* [Wikipedia: P-adic number](https://en.wikipedia.org/wiki/P-adic_number)
 ```
 
-In the online docs, this will become something like:
+That is:
 
-> The proof can be found in [[Boo54]](https://leanprover-community.github.io/mathlib4_docs/references.html)
+* Give the initials and last name of each author, followed by the title in underscores, all separated
+  by commas.
+* Chapters, sections, theorem numbers and the like go after the closing bracket.
+* Websites without a BibTeX entry are given as a link with a descriptive name, not as a bare URL.
 
-(The key will change into an [`alpha` style label](https://www.bibtex.com/s/bibliography-style-base-alpha/)
-and become a link to the [References page](https://leanprover-community.github.io/mathlib4_docs/references.html)
-of the docs.)
+### In running text
 
-Alternatively, you can use custom text for the citation by putting text in square brackets
-ahead of the citation key:
+Everywhere else, use the last name of the author and the year:
 
-```markdown
-See [Grundlagen der Geometrie][hilbert1999] for an alternative axiomatization.
+```text
+This is Theorem 7.68(a) from {cite "axler2024"}[Axler 2024].
 ```
 
-> See [Grundlagen der Geometrie](https://leanprover-community.github.io/mathlib4_docs/references.html) for an alternative axiomatization.
+In the online docs, this will become:
 
-Note that you currently cannot use the closing square bracket `]` symbol in the link text.
-So the following will not result in a working link:
+> This is Theorem 7.68(a) from [Axler 2024](https://leanprover-community.github.io/mathlib4_docs/references.html).
 
-```markdown
-We follow [Euclid's *Elements* [Prop. 1]][heath1956a].
-```
+Join the names of several authors with an en dash, as in
+`{cite "avigad-carneiro-hudon2019"}[Avigad–Carneiro–Hudon 2019]`. For more than three authors, use
+"et al.", as in `{cite "egno15"}[Etingof et al. 2015]`.
 
-> We follow [Euclid's *Elements* [Prop. 1]][heath1956a].
+The old Markdown citations `[text][key]` and `[key]` cause an error. Square brackets inside
+the displayed text have to be escaped as `\[` and `\]`.
 
 ## Cross-references to external mathematical databases
 
