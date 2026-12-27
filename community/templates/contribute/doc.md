@@ -119,7 +119,7 @@ bulleted list. The "Examples:" section, if any, should be a sequence of code blo
 ### Linting
 
 The `docBlame` linter lists all definitions that do not have doc strings. The `docBlameThm`
-linter will lists theorems and lemmas that do not have doc strings. The `tacticDocs` linter lists
+linter will list theorems and lemmas that do not have doc strings. The `tacticDocs` linter lists
 all tactics that do not have docstrings.
 
 To run only the `docBlame` linter, add the following to the end of your lean file:
@@ -136,7 +136,7 @@ of your lean file:
 ```
 #lint
 ```
-To run the all default linters, including `docBlame` and run `docBlameThm`, add the following to
+To run all the default linters, including `docBlame` and run `docBlameThm`, add the following to
 the end of your lean file:
 ```
 #lint docBlameThm
@@ -147,7 +147,7 @@ the end of your lean file:
 Doc strings and module docstrings in mathlib are written in
 [Verso](https://github.com/leanprover/verso). In practice, writing Verso is similar to writing Markdown.
 
-As of late 2026, Verso suggestions are turned off and several Verso features are not widely used yet. The following paragraphs only describe patterns which are currently common in Mathlib.
+As of late 2026, Verso suggestions are turned off and several Verso features are not widely used yet. The following sections only describe patterns which are currently common in mathlib.
 
 ### Text
 
@@ -159,7 +159,7 @@ As of late 2026, Verso suggestions are turned off and several Verso features are
 
 ### Code
 
-We generally put references to Lean declarations or variables in between backticks, i.e. `Finset.card_pos`.
+We generally put references to Lean declarations or variables in between backticks, e.g. `Finset.card_pos`.
 
 For longer non-text passages, code blocks are common.
 There are three common kinds of code blocks:
@@ -295,7 +295,7 @@ Join the names of several authors with an en dash, as in
 ## Cross-references to external mathematical databases
 
 Declarations that appear in an external database can be tagged with a cross-reference
-attribute, such as `@[stacks 0123]` or `@[wikidata Q12345]`, which is then rendered as a link to the database item in the declaration's auto-generated documentation entry. Attributes also accepts an optional comment, as in
+attribute, such as `@[stacks 0123]` or `@[wikidata Q12345]`, which is then rendered as a link to the database item in the declaration's auto-generated documentation entry. Attributes also accept an optional comment, as in
 `@[stacks 0123 "only the first part is formalized"]`. See
 [the cross-reference attributes docs page](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Tactic/CrossRefAttribute.html#Cross-reference-attributes)
 for the databases currently supported and the identifier format each one expects. 
