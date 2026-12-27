@@ -164,7 +164,7 @@ We generally put references to Lean declarations or variables in between backtic
 the fully-qualified name (e.g. `Finset.card_pos` instead of just `card_pos`) will turn the name
 into a link on our [online docs](https://leanprover-community.github.io/mathlib4_docs/).
 
-There are three kinds of code blocks:
+There are three common kinds of code blocks:
 
 * ```` ```lean ```` blocks are compiled together with the file, and have to compile without errors.
 * ```` ```code lean ```` blocks are for Lean code that cannot be compiled where it stands, such as
@@ -215,8 +215,7 @@ it only has a title. Titles of subsections are one level deeper.
 If the comment is more than one line long, the delimiters `/-!` and `-/` should appear on their own
 lines.
 
-See [Lean/Expr/Basic.lean](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Lean/Expr/Basic.lean) for an example in practice
-(its module docstring only has a title, so the sections use `##`).
+See [Lean/Expr/Basic.lean](https://github.com/leanprover-community/mathlib4/blob/master/Mathlib/Lean/Expr/Basic.lean) for an example in practice.
 
 ```lean
 namespace BinderInfo
@@ -261,7 +260,6 @@ Works are then cited with the `cite` role, which takes the citation key used in
 `docs/references.bib`, followed by the text to display in square brackets. In the online docs, this
 text becomes a link to the
 [References page](https://leanprover-community.github.io/mathlib4_docs/references.html).
-Lean warns if the key does not exist.
 
 ### In the list of references
 
