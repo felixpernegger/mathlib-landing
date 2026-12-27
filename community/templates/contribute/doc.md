@@ -296,9 +296,6 @@ Join the names of several authors with an en dash, as in
 `{cite "avigad-carneiro-hudon2019"}[Avigad–Carneiro–Hudon 2019]`. For more than three authors, use
 "et al.", as in `{cite "egno15"}[Etingof et al. 2015]`.
 
-The old Markdown citations `[text][key]` and `[key]` cause an error. Square brackets inside
-the displayed text have to be escaped as `\[` and `\]`.
-
 ## Cross-references to external mathematical databases
 
 Declarations that appear in an external database can be tagged with a cross-reference
